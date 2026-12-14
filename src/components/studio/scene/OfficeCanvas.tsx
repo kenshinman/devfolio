@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { ACESFilmicToneMapping } from "three";
+import { ACESFilmicToneMapping, PCFShadowMap } from "three";
 import { Room } from "./Room";
 import { Desk } from "./Desk";
 import { Monitors } from "./Monitors";
@@ -31,15 +31,17 @@ function FrameStatus({ onReady, onUnavailable }: { onReady: () => void; onUnavai
   return null;
 }
 
-export default function OfficeCanvas({ active, onReady, onUnavailable }: {
+export default function OfficeCanvas({ active, onReady, onUnavailable, onComputer, onLighting }: {
   active: boolean;
   onReady: () => void;
   onUnavailable: () => void;
+  onComputer: () => void;
+  onLighting: () => void;
 }) {
   return (
     <Canvas
-      shadows
-      dpr={[1, 1.35]}
+      shadows={{ enabled: true, autoUpdate: false, needsUpdate: true, type: PCFShadowMap }}
+      dpr={[0.9, 1.25]}
       frameloop={active ? "always" : "never"}
       camera={{ fov: 44, near: 0.07, far: 45, position: STOPS[0].position }}
       gl={{ antialias: true, powerPreference: "default" }}
@@ -53,8 +55,8 @@ export default function OfficeCanvas({ active, onReady, onUnavailable }: {
       <Lights />
       <CameraRig />
       <Room />
-      <Desk />
-      <Monitors />
+      <Desk onLighting={onLighting} />
+      <Monitors onOpen={onComputer} />
       <Whiteboard />
       <Bookshelf />
       <Clock />

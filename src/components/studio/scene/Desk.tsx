@@ -62,9 +62,15 @@ function Keyboard() {
   );
 }
 
-function Lamp() {
+function Lamp({ onLighting }: { onLighting: () => void }) {
   return (
-    <group position={[-1.12, TOP, -2.45]} rotation-y={0.5}>
+    <group
+      position={[-1.12, TOP, -2.45]}
+      rotation-y={0.5}
+      onClick={(event) => { event.stopPropagation(); onLighting(); }}
+      onPointerOver={() => document.documentElement.classList.add("monitor-hover")}
+      onPointerOut={() => document.documentElement.classList.remove("monitor-hover")}
+    >
       <mesh castShadow>
         <cylinderGeometry args={[0.08, 0.09, 0.02, 24]} />
         <meshStandardMaterial color={palette.metal} metalness={0.5} roughness={0.4} />
@@ -260,12 +266,12 @@ function Chair() {
   );
 }
 
-export function Desk() {
+export function Desk({ onLighting }: { onLighting: () => void }) {
   return (
     <group>
       <DeskBody />
       <Keyboard />
-      <Lamp />
+      <Lamp onLighting={onLighting} />
       <Mug />
       <Phone />
       <Notebook />

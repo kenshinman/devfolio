@@ -18,20 +18,18 @@ export const palette = {
 };
 
 export type Stop = {
-  id: string;
-  label: string;
   position: [number, number, number];
   target: [number, number, number];
+  /** Positive values shift the subject toward the right edge. */
+  framing: number;
 };
 
-/** Camera stops, in the same order as the page sections. */
 export const STOPS: Stop[] = [
-  { id: "hero", label: "Office", position: [3.2, 2.56, 2.75], target: [0.05, 1.15, -2.03] },
-  { id: "work", label: "Monitor", position: [0.7, 1.63, -0.20], target: [-0.10, 1.04, -2.20] },
-  { id: "experience", label: "Whiteboard", position: [-1.15, 1.65, -1.6], target: [-4.44, 1.6, -1.6] },
-  { id: "skills", label: "Bookshelf", position: [3.30, 1.74, 0.78], target: [2.91, 1.35, -2.82] },
-  { id: "github", label: "Terminal", position: [0.66, 1.18, -0.66], target: [1.06, 1.1, -2.21] },
-  { id: "contact", label: "Desk", position: [1.5, 1.6, -0.45], target: [0.5, 0.85, -2.0] },
+  { position: [3.9, 2.8, 3.7], target: [0.05, 1.27, -2.03], framing: 0.20 },
+  { position: [0.85, 1.68, 0.60], target: [-0.26, 1.11, -2.26], framing: -0.24 },
+  { position: [-0.58, 1.70, -0.45], target: [-4.43, 1.60, -1.13], framing: 0.22 },
+  { position: [3.63, 1.76, 0.62], target: [2.91, 1.35, -2.82], framing: -0.22 },
+  { position: [1.73, 1.85, -0.20], target: [0.35, 0.95, -2.23], framing: 0.22 },
 ];
 
 /** Draws into a 2D canvas and exposes it as a texture. Redraws when deps change. */

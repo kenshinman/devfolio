@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
-import { scroll, store, useStore } from "@/lib/store";
+import { pointer, scroll, store, useStore } from "@/lib/store";
 import { STOPS, themeMix } from "./shared";
 
 const smooth = (t: number) => t * t * (3 - 2 * t);
@@ -12,15 +12,16 @@ const smooth = (t: number) => t * t * (3 - 2 * t);
 export function CameraRig() {
   const reduced = useStore((s) => s.reducedMotion);
   const lookAt = useRef(new THREE.Vector3(...STOPS[0].target));
+  const framed = useRef({ x: NaN, y: NaN, width: 0, height: 0 });
   const vectors = useRef({ p: new THREE.Vector3(), t: new THREE.Vector3(), a: new THREE.Vector3(), b: new THREE.Vector3() });
 
   useFrame((state, dt) => {
-    const { camera, size, pointer } = state;
+    const { camera, size } = state;
     const tmp = vectors.current;
     const aspect = size.width / size.height;
     const pull = aspect < 0.9 ? 1.17 : 1;
     const cam = camera as THREE.PerspectiveCamera;
-    const fov = aspect < 1.05 ? 47 : 40;
+    const fov = aspect < 1.05 ? 53 : 43;
     if (cam.fov !== fov) {
       cam.fov = fov;
       cam.updateProjectionMatrix();
@@ -31,6 +32,14 @@ export function CameraRig() {
     const f = smooth(s - i);
     const A = STOPS[i];
     const B = STOPS[i + 1];
+    const horizontal = aspect < 1.05 ? 0 : THREE.MathUtils.lerp(A.framing, B.framing, f);
+    const x = Math.round(-horizontal * size.width);
+    const y = aspect < 1.05 ? Math.round(-0.18 * size.height) : 0;
+    const view = framed.current;
+    if (view.x !== x || view.y !== y || view.width !== size.width || view.height !== size.height) {
+      cam.setViewOffset(size.width, size.height, x, y, size.width, size.height);
+      framed.current = { x, y, width: size.width, height: size.height };
+    }
 
     tmp.t.set(...A.target).lerp(tmp.b.set(...B.target), f);
     tmp.p.set(...A.position).lerp(tmp.a.set(...B.position), f);

@@ -32,6 +32,15 @@ const listeners = new Set<() => void>();
  */
 export const scroll = { stop: 0 };
 
+export const pointer = {
+  x: 0,
+  y: 0,
+  set(x: number, y: number) {
+    this.x = x;
+    this.y = y;
+  },
+};
+
 export function setCameraStop(stop: number) {
   scroll.stop = stop;
 }

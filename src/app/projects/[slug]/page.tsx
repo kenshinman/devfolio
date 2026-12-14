@@ -1,9 +1,10 @@
-import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { content } from "@/content";
+import { Office } from "@/components/studio/Office";
+import { ProjectArtwork } from "@/components/studio/ProjectArtwork";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -28,8 +29,9 @@ export default async function ProjectPage({ params }: Props) {
   const next = content.projects[(content.projects.indexOf(project) + 1) % content.projects.length];
 
   return (
-    <main className="portfolio case-study">
-      <div className="portfolio-width">
+    <main className="portfolio studio-site case-study">
+      <Office caseSlug={slug} />
+      <div className="portfolio-width case-panel studio-panel">
         <Link href="/#work" className="case-back"><ArrowLeft size={17} aria-hidden="true" /> Selected work</Link>
         <div className="case-hero">
           <div>
@@ -39,9 +41,7 @@ export default async function ProjectPage({ params }: Props) {
             <p className="hero-intro">{project.summary}</p>
             {project.url && <a className="portfolio-button outline" href={project.url} target="_blank" rel="noreferrer">Visit project <ArrowUpRight size={17} aria-hidden="true" /></a>}
           </div>
-          <div className={`case-art project-${slug}`}>
-            <Image src={`/portfolio/${slug}.webp`} alt={`${project.name} product screenshot`} width={800} height={520} sizes="(max-width: 700px) 92vw, 46vw" priority />
-          </div>
+          <ProjectArtwork slug={slug} caseStudy />
         </div>
         <div className="case-details">
           <div><h2>My role</h2><p>{project.role}</p><ul className="case-stack">{project.stack.map((tool) => <li key={tool}>{tool}</li>)}</ul></div>

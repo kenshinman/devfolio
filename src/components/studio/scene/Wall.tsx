@@ -51,7 +51,7 @@ export function Whiteboard() {
 
         const year = (s: string) => Number(s.slice(0, 4)) + (Number(s.slice(5, 7)) - 1) / 12;
         const minY = year(exp[0].start);
-        const maxY = 2026;
+        const maxY = Math.ceil(Math.max(...exp.map((role) => year(role.end ?? role.start))));
         const px = (v: number) => x0 + 20 + ((v - minY) / (maxY - minY)) * (x1 - x0 - 60);
 
         exp.forEach((e, i) => {
@@ -72,17 +72,14 @@ export function Whiteboard() {
           ctx.font = `bold 34px ${MARKER}`;
           const cx = (a + b) / 2;
           ctx.textAlign = "center";
-          ctx.fillText(e.company, cx, ty);
-          ctx.font = `24px ${MARKER}`;
-          ctx.fillStyle = "#374151";
-          ctx.fillText(e.title.split("(")[0].trim().slice(0, 28), cx, ty + (up ? -36 : 32));
+          ctx.fillText(e.id === "softcom" ? "Softcom & Eyowo" : e.company, cx, ty, 255);
           ctx.textAlign = "left";
         });
 
         // years
         ctx.fillStyle = "#6b7280";
         ctx.font = `22px ${MARKER}`;
-        for (const y of [2014, 2017, 2021, 2025]) {
+        for (const y of [2014, 2017, 2021, 2025, 2026]) {
           const x = px(y);
           ctx.fillRect(x - 1.5, y0 - 10, 3, 20);
           ctx.fillText(String(y), x - 24, y0 + 40);

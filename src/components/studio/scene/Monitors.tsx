@@ -16,11 +16,13 @@ function Monitor({
   rotationY,
   size,
   children,
+  onOpen,
 }: {
   position: [number, number, number];
   rotationY: number;
   size: [number, number];
   children: React.ReactNode;
+  onOpen: () => void;
 }) {
   const [w, h] = size;
   const centerY = position[1] - TOP;
@@ -38,7 +40,12 @@ function Monitor({
         <RoundedBox args={[w + 0.03, h + 0.03, 0.025]} radius={0.008} castShadow>
           <meshStandardMaterial color={palette.screenBezel} roughness={0.4} />
         </RoundedBox>
-        <mesh position={[0, 0, 0.0131]}>
+        <mesh
+          position={[0, 0, 0.0131]}
+          onClick={(event) => { event.stopPropagation(); onOpen(); }}
+          onPointerOver={(event) => { event.stopPropagation(); document.documentElement.classList.add("monitor-hover"); }}
+          onPointerOut={() => document.documentElement.classList.remove("monitor-hover")}
+        >
           <planeGeometry args={[w, h]} />
           {children}
         </mesh>
@@ -77,7 +84,7 @@ function codeFor(p: Project | null): Tok[][] {
       [["  loves", C.key], [": [", C.punc], ['"React"', C.str], [", ", C.punc], ['"TS"', C.str], [", ", C.punc], ['"3D"', C.str], ["],", C.punc]],
       [["};", C.punc]],
       [],
-      [["// scroll to explore the office ↓", C.com]],
+      [["// click the monitor to open it", C.com]],
     ];
   }
   const id = p.slug.replace(/-(\w)/g, (_, c) => c.toUpperCase());
@@ -94,7 +101,7 @@ function codeFor(p: Project | null): Tok[][] {
   ];
 }
 
-function MainScreen() {
+function MainScreen({ onOpen }: { onOpen: () => void }) {
   const active = useStore((s) => s.active);
   const hovered = useStore((s) => s.hoveredProject);
   const [tick, setTick] = useState(0);
@@ -162,7 +169,7 @@ function MainScreen() {
       wrap(ctx, title, w - px - 60).forEach((l, i) => ctx.fillText(l, px + 30, 130 + i * 58));
       ctx.font = `26px ${SANS}`;
       ctx.fillStyle = "rgba(255,255,255,0.85)";
-      wrap(ctx, project?.tagline ?? "Software Engineer · Toronto", w - px - 60).forEach((l, i) =>
+      wrap(ctx, project?.tagline ?? content.profile.role, w - px - 60).forEach((l, i) =>
         ctx.fillText(l, px + 30, 250 + i * 34),
       );
       if (project) {
@@ -175,13 +182,13 @@ function MainScreen() {
   );
 
   return (
-    <Monitor position={[-0.45, 1.13, -2.35]} rotationY={0.12} size={[0.9, 0.52]}>
+    <Monitor position={[-0.45, 1.13, -2.35]} rotationY={0.12} size={[0.9, 0.52]} onOpen={onOpen}>
       <meshBasicMaterial map={tex} toneMapped={false} />
     </Monitor>
   );
 }
 
-function TerminalScreen() {
+function TerminalScreen({ onOpen }: { onOpen: () => void }) {
   const gh = useStore((s) => s.github);
   const [blink, setBlink] = useState(true);
   useEffect(() => {
@@ -211,7 +218,7 @@ function TerminalScreen() {
   );
 
   return (
-    <Monitor position={[0.62, 1.1, -2.32]} rotationY={-0.25} size={[0.7, 0.42]}>
+    <Monitor position={[0.62, 1.1, -2.32]} rotationY={-0.25} size={[0.7, 0.42]} onOpen={onOpen}>
       <meshBasicMaterial map={tex} toneMapped={false} />
     </Monitor>
   );
@@ -242,11 +249,11 @@ function drawGithub(
   for (const r of gh.recentRepos.slice(0, 4)) line(`  ▸ ${r.name}`, "#c8f7d2");
 }
 
-export function Monitors() {
+export function Monitors({ onOpen }: { onOpen: () => void }) {
   return (
     <group>
-      <MainScreen />
-      <TerminalScreen />
+      <MainScreen onOpen={onOpen} />
+      <TerminalScreen onOpen={onOpen} />
     </group>
   );
 }
