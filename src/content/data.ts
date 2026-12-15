@@ -27,6 +27,25 @@ export const profile: Profile = {
 
 export const projects: Project[] = [
   {
+    slug: "battle-ship",
+    name: "Battle Ship",
+    tagline: "A family game room built for shared play",
+    period: "Dec 2026",
+    location: "TypeScript · Web",
+    role: "Product designer and full-stack engineer",
+    summary:
+      "A polished Battleship experience for family game nights, with pass-and-play on one device, room codes for separate devices, persistent match scores and parent-granted power-ups.",
+    highlights: [
+      "Built a server-validated Battleship engine with deploy, fire, sonar and rematch flows.",
+      "Added pass-and-play handoffs and room-code multiplayer with durable room state.",
+      "Designed captain avatars, victory celebrations, animated missile impacts and team-colored ship art.",
+      "Added parent-controlled credits and Sonar power-ups so family members can shape the game together.",
+    ],
+    stack: ["TypeScript", "Node.js", "SQLite", "Web Audio", "CSS"],
+    url: "https://fleet-battle-family.fluffypine18.chatgpt.site/",
+    accent: "#64d6c5",
+  },
+  {
     slug: "micro1",
     name: "micro1",
     tagline: "From talent referral to payout",
